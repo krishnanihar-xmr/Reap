@@ -33,5 +33,3 @@ export const useAppStore = create<AppState>((set) => ({
   setRegion: (region) => set({ region }),
   setRange: (range) => set({ range }),
 }));
-
-(useAppStore as unknown as { getInitialState: () => typeof initialState }).getInitialState = () => ({ ...initialState });

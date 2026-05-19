@@ -3,7 +3,7 @@ import { useSceneStore } from '../scene-store';
 
 describe('scene-store', () => {
   beforeEach(() => {
-    useSceneStore.setState({ focusedSiteId: null, cameraMode: 'ambient' });
+    useSceneStore.setState(useSceneStore.getInitialState(), true);
   });
 
   it('defaults to ambient mode with no focused site', () => {
