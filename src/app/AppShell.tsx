@@ -3,6 +3,7 @@ import { Sidebar } from '@/components/dashboard/Sidebar';
 import { TopBar } from '@/components/dashboard/TopBar';
 import { SubBar } from '@/components/dashboard/SubBar';
 import { Banner } from '@/components/dashboard/Banner';
+import { SkipLink } from '@/components/a11y/SkipLink';
 import { useAppStore } from '@/state/app-store';
 
 export function AppShell() {
@@ -15,6 +16,7 @@ export function AppShell() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <SkipLink />
       <Sidebar />
       <div className="ml-14">
         <div className="fixed left-14 right-0 top-0 z-30">

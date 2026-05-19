@@ -1,11 +1,20 @@
 import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect } from 'react';
 import { useAppStore } from '@/state/app-store';
+import { useSceneStore } from '@/state/scene-store';
 import { OperationsView } from './OperationsView';
 import { AnalyticsView } from './AnalyticsView';
 import { DemoPanel } from '@/components/dashboard/DemoPanel';
 
 export default function DashboardPage() {
   const view = useAppStore((s) => s.view);
+  const clearFocus = useSceneStore((s) => s.clearFocus);
+
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') clearFocus(); };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [clearFocus]);
 
   return (
     <div className="relative h-[calc(100vh-6.25rem)] w-full overflow-hidden">

@@ -29,15 +29,15 @@ export function Sidebar() {
   return (
     <aside
       className={cn(
-        'group/sidebar fixed left-0 top-0 z-40 h-screen w-14 hover:w-[200px]',
+        'group/sidebar fixed left-0 top-0 z-40 h-screen w-14 hover:w-[200px] focus-within:w-[200px]',
         'transition-[width] duration-200 ease-out',
         'border-r border-border bg-card',
         'flex flex-col',
       )}
     >
-      <div className="flex h-14 items-center justify-center group-hover/sidebar:justify-start group-hover/sidebar:px-4">
-        <ReapLogo variant="mark" className="text-[18px] group-hover/sidebar:hidden" />
-        <ReapLogo variant="wordmark" className="hidden text-[15px] group-hover/sidebar:inline" />
+      <div className="flex h-14 items-center justify-center group-hover/sidebar:justify-start group-hover/sidebar:px-4 group-focus-within/sidebar:justify-start group-focus-within/sidebar:px-4">
+        <ReapLogo variant="mark" className="text-[18px] group-hover/sidebar:hidden group-focus-within/sidebar:hidden" />
+        <ReapLogo variant="wordmark" className="hidden text-[15px] group-hover/sidebar:inline group-focus-within/sidebar:inline" />
       </div>
       <nav className="flex flex-col gap-1 px-1.5 py-2">
         {NAV.map(({ to, label, icon: Icon }) => (
@@ -62,7 +62,7 @@ export function Sidebar() {
                   />
                 )}
                 <Icon size={18} className="shrink-0" />
-                <span className="hidden whitespace-nowrap text-label font-medium group-hover/sidebar:inline">
+                <span className="hidden whitespace-nowrap text-label font-medium group-hover/sidebar:inline group-focus-within/sidebar:inline">
                   {label}
                 </span>
               </>
