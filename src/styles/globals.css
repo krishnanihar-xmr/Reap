@@ -12,6 +12,17 @@
   --scene-pillar-alert:   hsl(339, 100%, 55%);
 }
 
+/* Bridge missing brand token: border-strong (referenced by SubBar dividers and hover states) */
+:root {
+  --border-strong: var(--color-gray-300);
+}
+.dark {
+  --border-strong: var(--color-meridian-700);
+}
+@theme inline {
+  --color-border-strong: var(--border-strong);
+}
+
 html, body, #root {
   height: 100%;
   margin: 0;
