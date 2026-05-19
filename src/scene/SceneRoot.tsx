@@ -2,6 +2,7 @@ import { Canvas } from '@react-three/fiber';
 import { Suspense } from 'react';
 import * as THREE from 'three';
 import { Globe } from './Globe';
+import { Sites } from './Sites';
 import { CameraRig } from './CameraRig';
 
 export function SceneRoot() {
@@ -26,6 +27,7 @@ export function SceneRoot() {
 
       <Suspense fallback={null}>
         <Globe />
+        <Sites />
       </Suspense>
       <CameraRig />
     </Canvas>
