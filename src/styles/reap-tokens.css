@@ -1,0 +1,389 @@
+/* ============================================================
+   REAP Brand Tokens — globals.css
+   Stack: shadcn/ui + Tailwind CSS v4
+   Product: reapitnow.ai web app (dashboards, topology,
+            settings, chatbot) + marketing website
+   Supports: light mode (default) + dark mode
+
+   HOW TO USE THIS FILE:
+   Import once in your main entry file:
+     import './globals.css'
+
+   Fonts — add this to your HTML <head> (faster than CSS import):
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. TAILWIND
+   ------------------------------------------------------------ */
+@import "tailwindcss";
+
+
+/* ------------------------------------------------------------
+   2. BRAND PALETTE
+   Full color scales available as Tailwind utilities:
+   bg-meridian-500, text-gray-900, border-meridian-200, etc.
+
+   NOTE: --color-gray-* intentionally replaces Tailwind's
+   default gray with REAP's brand-aligned neutral palette.
+   ------------------------------------------------------------ */
+@theme {
+
+  /* Meridian — Primary Brand Blue (HSL 198, 55, x) */
+  --color-meridian-10:   #EFF7FA;
+  --color-meridian-50:   #E7F3F8;
+  --color-meridian-100:  #D7EBF4;
+  --color-meridian-200:  #C8E3EF;
+  --color-meridian-300:  #B0D7E8;
+  --color-meridian-400:  #88C3DD;
+  --color-meridian-500:  #61AFD1;
+  --color-meridian-600:  #399CC6;
+  --color-meridian-700:  #2E7C9E;
+  --color-meridian-800:  #225D77;
+  --color-meridian-900:  #173E4F;
+  --color-meridian-950:  #102C37;
+  --color-meridian-1000: #050C10;
+
+  /* REAP Gray — Neutral (HSL 198, 10, x) */
+  --color-gray-10:   #F4F5F6;
+  --color-gray-50:   #EEF0F1;
+  --color-gray-100:  #E3E7E8;
+  --color-gray-200:  #D8DDDF;
+  --color-gray-300:  #C7CED1;
+  --color-gray-400:  #ABB6BA;
+  --color-gray-500:  #8F9DA3;
+  --color-gray-600:  #73858C;
+  --color-gray-700:  #5C6A70;
+  --color-gray-800:  #455054;
+  --color-gray-900:  #2E3538;
+  --color-gray-950:  #202527;
+  --color-gray-1000: #090B0B;
+
+  /* Status / Alert — REAP triad
+     Intentionally shifted from standard red/yellow/green.
+     Do NOT replace with generic Tailwind colors. */
+  --color-status-healthy: hsl(161, 68%, 44%); /* Viridian — toward teal */
+  --color-status-alert:   hsl(339, 100%, 42%); /* Crimson — toward carmine */
+  --color-status-warning: hsl(31, 100%, 55%);  /* Solar — warm, energised */
+
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY
+     DM Sans  — all primary text (variable font, full weight range)
+     DM Mono  — IPs, commands, port numbers, code, technical strings
+     ---------------------------------------------------------- */
+
+  --font-sans: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  /* Weights — matches Tailwind conventions (font-normal, font-medium, etc.) */
+  --font-weight-normal:    400;
+  --font-weight-medium:    500;
+  --font-weight-semibold:  600;
+  --font-weight-extrabold: 800;
+
+  /* ----------------------------------------------------------
+     TYPE SCALE
+
+     Two contexts share one scale:
+       Marketing/website  — uses Display down to Body
+       Product UI         — uses H1 down to Code
+
+     Sizes follow enterprise B2B conventions (Datadog, Linear,
+     Stripe Dashboard). Base body is 14px not 16px — screens
+     are data-dense and users are technical power users.
+     ---------------------------------------------------------- */
+
+  /* Display — website/marketing hero only, not used in product UI */
+  --text-display: 3rem;        /* 48px  ExtraBold  tracking-tighter */
+
+  /* Product headings */
+  --text-h1: 1.5rem;           /* 24px  SemiBold   page titles */
+  --text-h2: 1.25rem;          /* 20px  SemiBold   section headers */
+  --text-h3: 1rem;             /* 16px  SemiBold   card titles, panel headers */
+  --text-h4: 0.875rem;         /* 14px  Medium     group labels, column headers */
+
+  /* Body */
+  --text-body-lg: 1rem;        /* 16px  Regular    introductory/descriptive paragraphs */
+  --text-body: 0.875rem;       /* 14px  Regular    default UI text — use this everywhere */
+  --text-small: 0.8125rem;     /* 13px  Regular    secondary info, metadata */
+  --text-caption: 0.75rem;     /* 12px  Regular    timestamps, helper text, tooltips */
+
+  /* UI elements */
+  --text-label: 0.8125rem;     /* 13px  Medium     buttons, badges, tags, nav items */
+  --text-overline: 0.6875rem;  /* 11px  SemiBold   ALL CAPS section labels e.g. "STATUS" */
+
+  /* Dashboard / data — DM Sans, tabular numbers */
+  --text-metric: 2rem;         /* 32px  ExtraBold  KPI numbers, big counts on dashboards */
+  --text-metric-sm: 1.5rem;    /* 24px  SemiBold   secondary metrics */
+
+  /* Code / Technical — always DM Mono */
+  --text-code: 0.8125rem;      /* 13px  Regular    IPs, commands, config values, CLI output */
+  --text-code-sm: 0.75rem;     /* 12px  Regular    inline technical strings, short values */
+
+  /* ----------------------------------------------------------
+     LINE HEIGHTS
+     ---------------------------------------------------------- */
+  --leading-none:    1;
+  --leading-tight:   1.2;   /* display, h1, h2 */
+  --leading-snug:    1.3;   /* h3, h4 */
+  --leading-normal:  1.5;   /* labels, captions, overline */
+  --leading-relaxed: 1.6;   /* body text, code blocks */
+
+  /* ----------------------------------------------------------
+     LETTER SPACING
+     ---------------------------------------------------------- */
+  --tracking-tighter: -0.02em;  /* display */
+  --tracking-tight:   -0.01em;  /* h1, h2 */
+  --tracking-normal:   0em;     /* h3, h4, body, code */
+  --tracking-wide:     0.02em;  /* labels */
+  --tracking-widest:   0.08em;  /* overline (uppercase) */
+}
+
+
+/* ------------------------------------------------------------
+   3. SEMANTIC TOKEN WIRING
+   Maps --primary, --background etc. to Tailwind utility classes
+   bg-primary, text-foreground, etc.
+   Required for shadcn/ui components to pick up REAP colors.
+   ------------------------------------------------------------ */
+@theme inline {
+  --color-background:             var(--background);
+  --color-foreground:             var(--foreground);
+
+  --color-card:                   var(--card);
+  --color-card-foreground:        var(--card-foreground);
+
+  --color-popover:                var(--popover);
+  --color-popover-foreground:     var(--popover-foreground);
+
+  --color-primary:                var(--primary);
+  --color-primary-foreground:     var(--primary-foreground);
+
+  --color-secondary:              var(--secondary);
+  --color-secondary-foreground:   var(--secondary-foreground);
+
+  --color-muted:                  var(--muted);
+  --color-muted-foreground:       var(--muted-foreground);
+
+  --color-accent:                 var(--accent);
+  --color-accent-foreground:      var(--accent-foreground);
+
+  /* destructive = REAP Crimson — used by shadcn/ui for delete
+     buttons, error toasts, confirmation dialogs */
+  --color-destructive:            var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border:                 var(--border);
+  --color-input:                  var(--input);
+  --color-ring:                   var(--ring);
+
+  /* Extended semantic tokens — needed for dashboard status
+     indicators, hover states, and masked value utilities */
+  --color-background-subtle:      var(--background-subtle);
+  --color-primary-hover:          var(--primary-hover);
+
+  --color-status-healthy:         var(--status-healthy);
+  --color-status-healthy-subtle:  var(--status-healthy-subtle);
+  --color-status-alert:           var(--status-alert);
+  --color-status-alert-subtle:    var(--status-alert-subtle);
+  --color-status-warning:         var(--status-warning);
+  --color-status-warning-subtle:  var(--status-warning-subtle);
+
+  --color-masked-bg:              var(--masked-bg);
+  --color-masked-fg:              var(--masked-fg);
+}
+
+
+/* ------------------------------------------------------------
+   4. LIGHT MODE
+   ------------------------------------------------------------ */
+@layer base {
+  :root {
+    /* Surfaces */
+    --background:        #ffffff;
+    --background-subtle: var(--color-meridian-10);
+    --foreground:        var(--color-gray-900);
+
+    /* Cards / Popovers */
+    --card:               #ffffff;
+    --card-foreground:    var(--color-gray-900);
+    --popover:            #ffffff;
+    --popover-foreground: var(--color-gray-900);
+
+    /* Primary — Meridian Blue */
+    --primary:            var(--color-meridian-600);
+    --primary-foreground: #ffffff;
+    --primary-hover:      var(--color-meridian-700);
+
+    /* Secondary */
+    --secondary:            var(--color-meridian-50);
+    --secondary-foreground: var(--color-meridian-800);
+
+    /* Muted */
+    --muted:            var(--color-gray-100);
+    --muted-foreground: var(--color-gray-600);
+
+    /* Accent */
+    --accent:            var(--color-meridian-100);
+    --accent-foreground: var(--color-meridian-900);
+
+    /* Destructive — REAP Crimson (raw value avoids build order issues) */
+    --destructive:            hsl(339, 100%, 42%);
+    --destructive-foreground: #ffffff;
+
+    /* Borders & Inputs */
+    --border: var(--color-gray-200);
+    --input:  var(--color-gray-200);
+    --ring:   var(--color-meridian-500);
+
+    /* Status alert triad */
+    --status-healthy:        var(--color-status-healthy);
+    --status-healthy-subtle: hsl(161, 68%, 94%);
+    --status-alert:          var(--color-status-alert);
+    --status-alert-subtle:   hsl(339, 100%, 95%);
+    --status-warning:        var(--color-status-warning);
+    --status-warning-subtle: hsl(31, 100%, 93%);
+
+    /* Sensitive value masking (tokens, secrets, credentials)
+       Revealed on user interaction via .masked.revealed */
+    --masked-bg: var(--color-gray-200);
+    --masked-fg: var(--color-gray-200);
+
+    /* Border radius */
+    --radius: 0.5rem;
+  }
+
+
+  /* ----------------------------------------------------------
+     5. DARK MODE
+     ---------------------------------------------------------- */
+  .dark {
+    /* Surfaces */
+    --background:        var(--color-meridian-950);
+    --background-subtle: var(--color-meridian-1000);
+    --foreground:        var(--color-meridian-50);
+
+    /* Cards / Popovers */
+    --card:               var(--color-meridian-900);
+    --card-foreground:    var(--color-meridian-50);
+    --popover:            var(--color-meridian-900);
+    --popover-foreground: var(--color-meridian-50);
+
+    /* Primary */
+    --primary:            var(--color-meridian-400);
+    --primary-foreground: var(--color-meridian-950);
+    --primary-hover:      var(--color-meridian-300);
+
+    /* Secondary */
+    --secondary:            var(--color-meridian-800);
+    --secondary-foreground: var(--color-meridian-100);
+
+    /* Muted */
+    --muted:            var(--color-meridian-900);
+    --muted-foreground: var(--color-gray-500);
+
+    /* Accent */
+    --accent:            var(--color-meridian-800);
+    --accent-foreground: var(--color-meridian-100);
+
+    /* Destructive — lightened for dark bg */
+    --destructive:            hsl(339, 100%, 62%);
+    --destructive-foreground: #ffffff;
+
+    /* Borders & Inputs */
+    --border: var(--color-meridian-800);
+    --input:  var(--color-meridian-800);
+    --ring:   var(--color-meridian-500);
+
+    /* Status — lightened for readability on dark backgrounds */
+    --status-healthy:        hsl(161, 68%, 54%);
+    --status-healthy-subtle: hsl(161, 68%, 12%);
+    --status-alert:          hsl(339, 100%, 62%);
+    --status-alert-subtle:   hsl(339, 100%, 12%);
+    --status-warning:        hsl(31, 100%, 60%);
+    --status-warning-subtle: hsl(31, 100%, 12%);
+
+    /* Sensitive value masking */
+    --masked-bg: var(--color-meridian-800);
+    --masked-fg: var(--color-meridian-800);
+  }
+
+
+  /* ----------------------------------------------------------
+     6. BASE STYLES
+     ---------------------------------------------------------- */
+
+  /* Apply brand border color globally */
+  * {
+    @apply border-border;
+  }
+
+  /* Default body — DM Sans, brand background and text */
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-size: var(--text-body);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* DM Mono — applied automatically to all code/technical elements */
+  code, kbd, pre, samp, [data-mono] {
+    font-family: var(--font-mono);
+    font-size: var(--text-code);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* Tabular numbers — critical for dashboards, topology, and
+     any view showing IPs, metrics, counts, or port numbers.
+     Ensures digits align vertically in tables and lists. */
+  code, kbd, pre, samp, [data-mono],
+  [data-tabular], .tabular-nums,
+  table td, table th {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Overline — ALL CAPS category labels used in dashboards
+     and settings panels e.g. "STATUS", "LAST SEEN", "VENDOR"  */
+  .overline {
+    font-size: var(--text-overline);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-widest);
+    line-height: var(--leading-normal);
+    text-transform: uppercase;
+  }
+
+  /* Metric — large KPI numbers on dashboards */
+  .metric {
+    font-size: var(--text-metric);
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-tight);
+    font-variant-numeric: tabular-nums;
+  }
+  .metric-sm {
+    font-size: var(--text-metric-sm);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-tight);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Sensitive value masking — use on tokens, secrets, API keys,
+     credentials. Hidden by default, revealed on interaction. */
+  .masked {
+    background-color: var(--masked-bg);
+    color: var(--masked-fg);
+    border-radius: 3px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .masked.revealed {
+    background-color: transparent;
+    color: var(--foreground);
+    user-select: text;
+  }
+}
