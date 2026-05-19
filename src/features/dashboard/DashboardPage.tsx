@@ -1,8 +1,17 @@
+import { AskReapBar } from '@/components/dashboard/AskReap/AskReapBar';
+import { QueuePill } from '@/components/dashboard/QueuePill';
+import { MapControls } from '@/components/dashboard/MapControls';
+import { MapLegend } from '@/components/dashboard/MapLegend';
+
 export default function DashboardPage() {
   return (
-    <div className="p-12">
-      <h1 className="text-h1 font-semibold">Dashboard</h1>
-      <p className="text-muted-foreground">Operations and Analytics views land here.</p>
+    <div className="relative h-[calc(100vh-6.25rem)] w-full overflow-hidden bg-background-subtle">
+      {/* Scene mount point — Task 9 fills this in */}
+      <div className="absolute inset-0" />
+      <MapControls />
+      <QueuePill />
+      <MapLegend />
+      <AskReapBar />
     </div>
   );
 }
