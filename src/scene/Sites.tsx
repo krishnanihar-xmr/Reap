@@ -17,7 +17,7 @@ export function Sites() {
 
   return (
     <group>
-      {sites.map((s) => <SiteNode key={s.id} site={s} />)}
+      {sites.map((s, i) => <SiteNode key={s.id} site={s} index={i} />)}
     </group>
   );
 }

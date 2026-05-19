@@ -1,13 +1,17 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
+import * as THREE from 'three';
 import { useSceneStore } from '@/state/scene-store';
 
-const AMBIENT_RADIUS = 180;
-const AMBIENT_HEIGHT = 110;
+// Camera sits due south of the world, high above, looking due north at the origin.
+// This puts north at the top of the viewport, south (Antarctica) at the bottom,
+// east on the right, west on the left, with a ~40° depression for a 3D map feel.
+const HOME_POSITION = new THREE.Vector3(0, 130, 150);
+const HOME_LOOKAT = new THREE.Vector3(0, 0, -10);
+const SPRING = 0.08;
 
 export function CameraRig() {
   const { camera } = useThree();
-  const yawRef = useRef(0);
   const mode = useSceneStore((s) => s.cameraMode);
   const reducedMotion = useRef(
     typeof window !== 'undefined' &&
@@ -15,18 +19,15 @@ export function CameraRig() {
   );
 
   useEffect(() => {
-    camera.position.set(AMBIENT_RADIUS, AMBIENT_HEIGHT, AMBIENT_RADIUS);
-    camera.lookAt(0, 0, 0);
+    camera.position.copy(HOME_POSITION);
+    camera.lookAt(HOME_LOOKAT);
   }, [camera]);
 
-  useFrame((_, dt) => {
-    if (mode !== 'ambient' || reducedMotion.current) return;
-    yawRef.current += dt * (Math.PI / 180) * 3; // ~3 deg/s
-    const r = AMBIENT_RADIUS;
-    camera.position.x = Math.cos(yawRef.current) * r;
-    camera.position.z = Math.sin(yawRef.current) * r;
-    camera.position.y = AMBIENT_HEIGHT + Math.sin(yawRef.current / 4) * 8;
-    camera.lookAt(0, 0, 0);
+  useFrame(() => {
+    if (mode !== 'ambient') return;
+    const t = reducedMotion.current ? 1 : SPRING;
+    camera.position.lerp(HOME_POSITION, t);
+    camera.lookAt(HOME_LOOKAT);
   });
 
   return null;

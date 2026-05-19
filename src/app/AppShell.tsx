@@ -4,6 +4,7 @@ import { TopBar } from '@/components/dashboard/TopBar';
 import { SubBar } from '@/components/dashboard/SubBar';
 import { Banner } from '@/components/dashboard/Banner';
 import { SkipLink } from '@/components/a11y/SkipLink';
+import { CommandPalette } from '@/components/dashboard/CommandPalette';
 import { useAppStore } from '@/state/app-store';
 
 export function AppShell() {
@@ -39,6 +40,7 @@ export function AppShell() {
           <Outlet />
         </main>
       </div>
+      <CommandPalette />
     </div>
   );
 }

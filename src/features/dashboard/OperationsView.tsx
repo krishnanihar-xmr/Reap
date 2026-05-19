@@ -1,9 +1,11 @@
 import { SceneRoot } from '@/scene/SceneRoot';
 import { AskReapBar } from '@/components/dashboard/AskReap/AskReapBar';
-import { QueuePill } from '@/components/dashboard/QueuePill';
 import { MapControls } from '@/components/dashboard/MapControls';
 import { MapLegend } from '@/components/dashboard/MapLegend';
-import { SitePopover } from '@/components/dashboard/popovers/SitePopover';
+import { ActivityRail } from '@/components/dashboard/ActivityRail';
+import { SceneOverlays } from '@/components/dashboard/SceneOverlays';
+import { TimeScrubber } from '@/components/dashboard/TimeScrubber';
+import { DiveOverlay } from '@/components/dashboard/DiveOverlay';
 
 export function OperationsView() {
   return (
@@ -11,11 +13,13 @@ export function OperationsView() {
       <div className="absolute inset-0">
         <SceneRoot />
       </div>
+      <SceneOverlays />
       <MapControls />
-      <QueuePill />
+      <ActivityRail />
       <MapLegend />
-      <SitePopover />
+      <TimeScrubber />
       <AskReapBar />
+      <DiveOverlay />
     </>
   );
 }

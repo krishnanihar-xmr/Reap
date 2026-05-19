@@ -17,9 +17,17 @@ export function Banner({ show, tone, message, actionLabel, onAction }: Props) {
       {show && (
         <motion.div
           initial={{ y: -44, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
+          animate={tone === 'alert'
+            ? { y: 0, opacity: 1, x: [0, -3, 3, -2, 2, 0] }
+            : { y: 0, opacity: 1 }}
           exit={{ y: -44, opacity: 0 }}
-          transition={{ type: 'spring', stiffness: 240, damping: 26 }}
+          transition={tone === 'alert'
+            // Alert: snap in fast, shake briefly to demand attention.
+            ? { y: { duration: 0.18, ease: [0.22, 1, 0.36, 1] },
+                opacity: { duration: 0.18 },
+                x: { duration: 0.45, delay: 0.18, ease: 'easeInOut' } }
+            // Warning: gentle spring.
+            : { type: 'spring', stiffness: 240, damping: 26 }}
           className={cn(
             'flex h-11 items-center gap-2 border-b px-6 text-small font-medium',
             tone === 'alert'

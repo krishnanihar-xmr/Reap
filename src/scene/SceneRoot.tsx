@@ -7,6 +7,11 @@ import { Links } from './Links';
 import { CameraRig } from './CameraRig';
 import { FocusController } from './FocusController';
 import { FallbackMap } from './FallbackMap';
+import { NightOverlay } from './NightOverlay';
+import { CloudLayer } from './CloudLayer';
+import { NeighborBloom } from './NeighborBloom';
+import { PathTrace } from './PathTrace';
+import { SiteTopologyView } from './SiteTopologyView';
 import { useSceneStore } from '@/state/scene-store';
 
 export function SceneRoot() {
@@ -40,8 +45,13 @@ export function SceneRoot() {
 
       <Suspense fallback={null}>
         <Globe />
+        <NightOverlay />
+        <CloudLayer />
         <Links />
         <Sites />
+        <NeighborBloom />
+        <PathTrace />
+        <SiteTopologyView />
       </Suspense>
       <CameraRig />
       <FocusController />
