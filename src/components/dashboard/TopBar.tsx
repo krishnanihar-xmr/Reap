@@ -1,8 +1,13 @@
 import { IconSearch, IconBell, IconChevronDown } from '@tabler/icons-react';
+import { useLocation } from 'react-router-dom';
 import { ReapLogo } from '@/components/brand/ReapLogo';
 import { Heartbeat } from '@/components/brand/Heartbeat';
+import { ViewToggle } from './ViewToggle';
 
 export function TopBar() {
+  const location = useLocation();
+  const showViewToggle = location.pathname === '/';
+
   return (
     <header className="fixed left-14 right-0 top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-card px-6">
       <div className="flex items-center gap-4">
@@ -16,6 +21,7 @@ export function TopBar() {
         >
           Acme Networks <IconChevronDown size={14} className="text-muted-foreground" />
         </button>
+        {showViewToggle && <ViewToggle />}
       </div>
       <div className="flex items-center gap-3">
         <button type="button" aria-label="Search" className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground">
