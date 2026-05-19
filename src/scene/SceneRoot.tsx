@@ -1,15 +1,28 @@
 import { Canvas } from '@react-three/fiber';
-import { Suspense } from 'react';
+import { Suspense, useMemo } from 'react';
 import * as THREE from 'three';
 import { Globe } from './Globe';
 import { Sites } from './Sites';
 import { Links } from './Links';
 import { CameraRig } from './CameraRig';
 import { FocusController } from './FocusController';
+import { FallbackMap } from './FallbackMap';
 import { useSceneStore } from '@/state/scene-store';
 
 export function SceneRoot() {
   const clearFocus = useSceneStore((s) => s.clearFocus);
+
+  const webglOk = useMemo(() => {
+    try {
+      const c = document.createElement('canvas');
+      return !!(c.getContext('webgl2') || c.getContext('webgl'));
+    } catch {
+      return false;
+    }
+  }, []);
+
+  if (!webglOk) return <FallbackMap />;
+
   return (
     <Canvas
       shadows

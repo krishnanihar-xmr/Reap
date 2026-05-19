@@ -4,6 +4,7 @@ import { QueuePill } from '@/components/dashboard/QueuePill';
 import { MapControls } from '@/components/dashboard/MapControls';
 import { MapLegend } from '@/components/dashboard/MapLegend';
 import { SitePopover } from '@/components/dashboard/popovers/SitePopover';
+import { DemoPanel } from '@/components/dashboard/DemoPanel';
 
 export default function DashboardPage() {
   return (
@@ -16,6 +17,7 @@ export default function DashboardPage() {
       <MapLegend />
       <SitePopover />
       <AskReapBar />
+      <DemoPanel />
     </div>
   );
 }
